@@ -1,0 +1,491 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Branching Brownian motion from one particle]{Branching Brownian motion from one particle in the low-density constrained Ising model}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\subjclass[2020]{60K35, 60J80, 60F17, 82C22}
+\keywords{constrained Ising model, Fredrickson--Andersen model, kinetically constrained models, branching Brownian motion, genealogy, low density}
+
+\makeatletter
+\def\uppercasenonmath#1{}
+\makeatother
+\hypersetup{pdftitle={Branching Brownian motion from one particle in the low-density constrained Ising model},pdfauthor={Yitzchak Shmalo}}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the descendants of one particle in the constrained Ising model on $\Z^d$, $d\ge3$, converge to binary branching Brownian motion as the density $p$ tends to $0$. This holds for a family of clocks that interpolates between the per-site clock and the per-neighbour clock. A family of particles splits into two new families when it first consists of two sites at sup-distance at least $R$. Let $p\to0$, $R\to\infty$ and $pR^2\to0$, with time in units of $p^{-2}$ and space in units of $p^{-1/2}$. Then the split times, the family tree and the positions converge jointly to branching Brownian motion, whose branching rate is the rate of the exponential first-split law. In particular the number of occupied sites at a fixed rescaled time is asymptotically geometric. This proves a conjecture from our earlier work on the split rate; the stationary lineage problem posed by Aldous remains open.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}
+
+We prove that the descendants of one particle in the low-density constrained Ising model on $\Z^d$, $d\ge3$, converge to binary branching Brownian motion after the natural rescaling of time and space (Theorem~\ref{thm:main}). The branching rate is the constant $\kappa$ of the exponential law of the first separated split found in \cite{S}.
+
+\subsection{The model}\label{sec:model}
+Sites of $\Z^d$, $d\ge3$, are vacant or occupied. A vacant site with $k\ge1$ occupied neighbours becomes occupied at rate $pf(k)$, an occupied site with $k\ge1$ occupied neighbours becomes vacant at rate $(1-p)f(k)$, and a site with no occupied neighbour never changes; here
+\[
+ f(k)=1+(h-1)(k-1),\qquad 1\le h\le 2,\qquad 0<p\le\tfrac12 .
+\]
+For $h=2$, $f(k)=k$, and this is the constrained Ising model of Aldous's lecture \cite[slide~16]{AldSlides}, with one clock for each occupied neighbour. Up to a time change it is the one-spin facilitated model of Fredrickson and Andersen \cite{FA84} in the form used by Jack, Mayer and Sollich \cite{JMS06}. For $h=1$ a site with at least one occupied neighbour is refreshed at rate one, which is the continuous-time version of the process of Pillai and Smith \cite[Section~1]{PS17}. We write $\Xi_t$ for the set of occupied sites. Started from a finite set, $(\Xi_t)$ is a Markov chain on finite subsets of $\Z^d$, and it does not explode \cite[Section~3.1]{S}. Indeed, $f(k)\le k$, so the total birth rate is at most $2dp|\Xi_t|$, and every death removes a site.
+
+At low density an isolated particle cannot die. It moves by giving birth to a neighbour that survives while the parent dies, at rate of order $p$, and it splits into two particles that move apart at rate of order $p^2$ \cite[slide~17]{AldSlides}. Aldous asked whether, as $p\to0$, the time-rescaled lineages of the particles around a stationary reference particle converge to a limit in which splits and merges along each lineage occur as Poisson processes, recursively \cite{AldOP}. This is his Problem~A.
+
+\subsection{What is known}\label{sec:known}
+Jack, Mayer and Sollich \cite[Section~4.3]{JMS06} treated $h=2$ by a physical argument. They derived the rate of irreversible branching of a single defect, the exponential law of the first such branching, and the geometric law of the number of defects at a later time \cite[(84)--(87)]{JMS06}. For the per-site clock, Pillai and Smith \cite{PS17} bounded the mixing time on the torus at density of order $1/n$. Their heuristic \cite[Section~2.1]{PS17} is that it takes of order $n^3$ steps to go from one particle to two non-adjacent ones, which is the time scale $p^{-2}$ per site in continuous time. Section and equation numbers of \cite{JMS06} and \cite{PS17} refer to their arXiv versions. For the stationary per-site process in $d\ge3$, Cancrini, Martinelli, Roberto and Toninelli \cite[Theorem~6.4 of the arXiv version]{CMRT08} proved that the spectral gap is at least $C^{-1}p^2$, and Shapira \cite[Theorem~1.1]{Sha20} proved the upper bound $Cp^2$. In those papers the density of facilitating sites is called $q$; here it is $p$. Hartarsky, Martinelli and Toninelli \cite{HMT22} studied a coalescing and branching simple symmetric exclusion process, dual to the biased voter model, and used it to recover and improve the mixing results of Pillai and Smith. Martinelli, Shapira and Toninelli \cite{MST25} survey what is known about one-facilitated models out of equilibrium, and the open problems there.
+
+Convergence of a branching and coalescing random walk to branching Brownian motion is known in other models. For perturbations of the voter model in $d\ge3$, Cox, Durrett and Perkins \cite{CDP13} couple the dual process, a branching coalescing random walk, to a branching random walk, and show that the dual converges to branching Brownian motion. Their dual follows ideas of Durrett and Neuhauser \cite{DN94} for systems with fast stirring. In the dual of \cite{CDP13} too a coalescence, by transience, comes soon after a branching or not at all, and these short-lived branchings are excised before the limit is taken \cite[Section~2.5 of the arXiv version]{CDP13}. The separated splits below play the same part. In that dual a particle moves by the steps of a random walk and branches at the points of separate Poisson processes. Here a particle moves and splits through the same births and deaths, a family is not a single site, and there is no duality; the joint limit of the motion and the splitting of one family is the content of Proposition~\ref{prop:onefamily}.
+
+In \cite{S} we proved, for every $h\in[1,2]$, that the first time $\tau_R$ at which a single particle has become exactly two particles at sup-distance at least $R$ satisfies
+\[
+ \sup_{t\ge0}\big|\Pb(p^2\tau_R>t)-e^{-\kappa_Rt}\big|\le C_dp(1+R^2)
+\]
+\cite[Theorem~1.2]{S}, where $\kappa_R\downarrow\kappa>0$ is given by escape probabilities of a killed random walk (Section~\ref{sec:input}); for $h=2$, $\kappa=d/(G(0)-1)$ with $G$ the Green function of simple random walk, which is $5.8096\ldots$ in $d=3$. We also computed the stationary intensity of separated splits and merges \cite[Theorem~1.3]{S}. In \cite[Remark~1.4]{S} we conjectured that for $R\to\infty$ with $pR^2\to0$ the population started from one particle converges, after the scaling above, to branching Brownian motion with branching rate $\kappa$, and we listed this among the open problems of \cite{S}.
+
+\subsection{Families and the result}\label{sec:families}
+Start from $\Xi_0=\{0\}$. Families are labelled by finite words in $\{1,2\}$; the founder carries the empty word $\varnothing$. A newborn site takes the label of its occupied neighbours. When the set of sites carrying a label $w$ becomes exactly two sites at sup-distance at least $R$, we say that $w$ \emph{splits}; this is the first separated split of \cite{S} for the family $w$. At that moment the label $w$ ends and the two sites receive the labels $w1$ (the lexicographically smaller site) and $w2$. Let $\tau_c$ be the first time at which two sites with different labels are at $\ell^1$-distance at most $2$; we call it the first conflict and stop the labelling there. Before $\tau_c$ all occupied neighbours of a vacant site carry the same label, since two of them with different labels would be at $\ell^1$-distance $2$, so the labelling is well defined. For a label $w$ let $b^p_w$ and $d^p_w$ be its start and end times ($+\infty$ if they do not occur before $\tau_c$), $F^p_w(t)$, $t\in[b^p_w,d^p_w)$, its set of sites, and $z^p_w(t)$ the lexicographically least site of $F^p_w(t)$. If the family is alive at $\tau_c$, so that $d^p_w=\infty$, then for $t\ge\tau_c$ we let $F^p_w(t)$ be its last set before $\tau_c$.
+
+Binary branching Brownian motion with branching rate $\kappa$ is described by the same labels. The lifetimes $d_w-b_w$ are independent exponential variables with rate $\kappa$, with $b_\varnothing=0$ and $b_{wi}=d_w$. On $[b_w,d_w]$ the particle $w$ follows a Brownian motion $B_w$ with covariance $sI_d$ at time $s$, started from the end point of its parent. The Brownian increments are independent of each other and of the lifetimes. Put $\bar B_w(s)=B_w(b_w)$ for $s<b_w$, $\bar B_w(s)=B_w(d_w)$ for $s>d_w$, and $\bar B_w\equiv0$ if $b_w\ge T$. Define $Z^p_w(s)=\sqrt p\,z^p_w(s/p^2)$ for $s/p^2\in[b^p_w,d^p_w)$, extend it to $[0,T]$ by its first value before and by its left limit at $d^p_w$ after, and put $Z^p_w\equiv0$ if $w$ does not start before $(T/p^2)\wedge\tau_c$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $1\le h\le2$, and let $R=R(p)\ge3$ be integers with $R\to\infty$ and $pR^2\to0$ as $p\to0$. Fix $T>0$. As $p\to0$:
+\begin{enumerate}
+\item[(a)] $\Pb(\tau_c\le T/p^2)\to0$;
+\item[(b)] for every $K$, the vector $\big(p^2b^p_w\wedge T,\,p^2d^p_w\wedge T,\,Z^p_w\big)_{|w|\le K}$ converges in law to $\big(b_w\wedge T,\,d_w\wedge T,\,\bar B_w\big)_{|w|\le K}$ in a finite product of copies of $\R^2\times D([0,T];\R^d)$ with the Skorokhod topology. Moreover, $\sqrt p$ times the largest diameter of a family before $(T/p^2)\wedge\tau_c$ tends to $0$ in probability;
+\item[(c)] for $0<s_1<\dots<s_m\le T$, the random measures $\mu^p_s=\sum_{x\in\Xi_{s/p^2}}\delta_{\sqrt p\,x}$, $s=s_1,\dots,s_m$, converge jointly in law, in the weak topology of finite measures on $\R^d$, to $\mu_s=\sum_{w:\,b_w\le s<d_w}\delta_{B_w(s)}$.
+\end{enumerate}
+\end{theorem}
+
+In words: with probability tending to $1$, no two families touch on time scales of order $p^{-2}$. Each one moves like a Brownian particle on the scale $p^{-1/2}$, and each one splits after an exponential time with rate $\kappa$, independently of its motion and of the other families. Since the limiting paths are continuous, convergence in the Skorokhod topology in (b) is uniform convergence along a Skorokhod coupling. The number of particles of a Yule process with rate $\kappa$ started from one particle is geometric at every time, so (c) gives the following.
+
+\begin{corollary}\label{cor:geometric}
+Under the hypotheses of Theorem~\ref{thm:main}, for every $s>0$ and $n\ge1$,
+\[
+ \Pb\big(|\Xi_{s/p^2}|=n\big)\to e^{-\kappa s}\big(1-e^{-\kappa s}\big)^{n-1}.
+\]
+\end{corollary}
+
+For $h=2$ this is the law derived in \cite[(86)--(87)]{JMS06}. The choice $R=\lceil\log(1/p)\rceil$ satisfies the hypotheses.
+
+\subsection{Relation to the earlier results}
+Theorem~\ref{thm:main} proves \cite[Remark~1.4]{S} for the whole range of $R$ stated there. The estimates for a single family are those of \cite[Section~3]{S} and are used as they stand. Against \cite{S}, the new parts are the following. Lemma~\ref{lem:displacement} bounds by a multiple of $R$ the displacement of the particles during one excursion. Proposition~\ref{prop:onefamily} is a joint limit theorem for the lifetime and the path of one family; with Lemma~\ref{lem:displacement} it holds whenever $pR^2\to0$. Lemma~\ref{lem:decoupling} and Corollary~\ref{cor:coupling} replace the labelled process by independent copies of isolated families up to the first conflict. Lemma~\ref{lem:siblings} bounds the chance that two siblings meet right after a split, and Sections~\ref{sec:assembly} and~\ref{sec:fixed} assemble the tree. The joint law of splits and merges along a stationary lineage, which Problem~A of \cite{AldOP} asks for, is not determined here; it is the first of the open problems at the end of the paper.
+
+Section~\ref{sec:input} collects the facts about one family that we take from \cite{S}. Section~\ref{sec:one} proves the displacement bound and the limit for one family. Section~\ref{sec:decoupling} shows that families at $\ell^1$-distance at least $3$ evolve independently, and Section~\ref{sec:siblings} bounds the chance that two siblings meet soon after their birth. Section~\ref{sec:assembly} proves parts (a) and (b) of Theorem~\ref{thm:main}, and Section~\ref{sec:fixed} proves part (c).
+
+\section{Input from the first-split analysis}\label{sec:input}
+
+This section sets up the notation of \cite{S} and lists the facts about a single family that we take from there. Let $A=\{x:|x|_1=1\}$, $D=\{x:|x|_1\ge2\}$, $S=\{x:|x|_1=2\}$ and $\theta=2h/(h+2)\in[\frac23,1]$. For $x\in D$ let $n(x)$ be the number of neighbours of $x$ in $A$, so $n(x)=0$ unless $x\in S$, $n(2e_1)=1$ and $n(e_1+e_2)=2$. The $\theta$-walk is the continuous-time chain on $D$ that jumps to each neighbour in $D$ at rate $1$ and is killed at rate $\theta$ for each neighbour in $A$. Let $H_R(x)$ be the probability that it reaches $\{|y|_\infty\ge R\}$ before it is killed, $H(x)$ the probability that it is never killed, and
+\[
+ \kappa_R=d\theta\big[H_R(2e_1)+(2d-2)H_R(e_1+e_2)\big],\qquad \kappa=d\theta\big[H(2e_1)+(2d-2)H(e_1+e_2)\big].
+\]
+Constants $C,C_d,c_d,c'_d$ depend only on $d$ and may change from line to line. We use the following facts from \cite{S}.
+\begin{enumerate}
+\item[(F1)] $\kappa_R\downarrow\kappa>0$ as $R\to\infty$, and $\bar H_R:=[H_R(2e_1)+(2d-2)H_R(e_1+e_2)]/(2d-1)\ge c_d$ \cite[Proposition~1.1]{S}.
+\item[(F2)] The comparison process $\zeta$ of \cite[Section~3.2]{S} is obtained from the dynamics by suppressing births during death-only phases. A death-only phase starts at every birth from an adjacent pair or from two isolated sites and ends when no two occupied sites are adjacent. Started from a singleton, $\zeta$ goes through i.i.d.\ trials up to translation \cite[Section~3.3]{S}. A trial waits an exponential time of rate $2dp$ until a neighbour is born, since a singleton cannot die. From the adjacent pair the next flip is a birth with probability
+\[
+ b_p=\frac{(2d-1)p}{1+(2d-2)p}\le(2d-1)p,
+\]
+and otherwise a death, of each of the two sites with conditional probability $1/2$, which ends the trial. After a birth only deaths occur until no two sites are adjacent; with probability $h/(h+2)$ this leaves two isolated sites at displacement of type $2e_1$ or $e_1+e_2$, and otherwise a singleton, which ends the trial. From two isolated sites at displacement $x$ with $|x|_\infty<R$, $\zeta$ makes activations (a birth followed by deaths only), with the outcomes listed in \cite[Lemma~3.1]{S}, until it is a singleton (the trial fails) or two sites at sup-distance at least $R$ (the trial succeeds). A trial succeeds with probability $q=b_p\frac h{h+2}\bar H_R\ge c'_dp$.
+\item[(F3)] The number $\nu$ of activations of an excursion started from $x\in D$ with $|x|_\infty<R$ satisfies $\E\nu\le2dR^2$ \cite[Lemma~3.2]{S}. The time $V_i$ that trial $i$ spends outside singleton states satisfies $\E V_i\le1+b_p(2+6dR^2/p)\le C_d(1+R^2)$ \cite[Section~3.3]{S}. This is an unconditional mean: an excursion lasts a time of order $R^2/p$, but a trial reaches one only after a birth from the adjacent pair, which has probability $b_p\le(2d-1)p$.
+\item[(F4)] The real process started from a singleton and $\zeta$ agree up to the success time of $\zeta$, except on an event of probability at most $C_dp(1+R^2)$, and off that event $\tau_R$ equals the success time of $\zeta$ \cite[Section~3.3, (3)]{S}.
+\end{enumerate}
+Let $I$ be the index of the successful trial and $V=\sum_{i\le I}V_i$. The event $\{I\ge i\}$ is decided by the earlier trials, so Wald's identity, (F3) and $q\ge c'_dp$ give
+\begin{equation}\label{eq:V}
+ p^2\,\E V=p^2\,\E V_1/q\le C_dp(1+R^2).
+\end{equation}
+
+\section{One family}\label{sec:one}
+
+A trial is \emph{ordinary} if the first flip from its adjacent pair is a death, and \emph{exceptional} otherwise.
+
+\begin{lemma}\label{lem:displacement}
+In an exceptional trial of $\zeta$ that starts from a singleton at $o$, let $\Delta$ be the largest Euclidean distance from $o$ of a site that is occupied at some time during the trial, the final configuration included. Then $\E\Delta\le C_d(1+R)$.
+\end{lemma}
+
+\begin{proof}
+Up to the end of the first death-only phase every site is within distance $2$ of $o$. If that phase leaves a singleton, $\Delta\le2$. Otherwise it leaves two isolated sites $u_0,v_0$ within distance $2$ of $o$, and an excursion follows. Let $u_k,v_k$ be the two sites after the $k$-th activation and its death-only phase, $x_k=v_k-u_k$, $\mathcal F_k$ the history up to that time, and $\nu$ the number of activations. During an activation every site is within distance $1$ of $u_k$ or $v_k$, and the final configuration consists of sites present during the last one, so
+\[
+ \Delta\le3+\max_{k\le\nu}|u_k-u_0|+\max_{k\le\nu}|v_k-v_0| .
+\]
+By \cite[Lemma~3.1 and its proof]{S}, given $\mathcal F_k$ on the event $\{x_k=x\}$, the next activation is one of the following. For each unit vector $\xi$ with $x+\xi\in D$, a birth at $u_k-\xi$ or at $v_k+\xi$, each with rate $p$, after which each site of the new adjacent pair dies first with probability $1/2$. For each of the $n(x)$ common neighbours of $u_k$ and $v_k$, a birth with rate $hp$, after which the configuration either returns to $\{u_k,v_k\}$ or the excursion ends in a singleton. The total rate is $pr(x)$ with $r(x)=2(2d-n(x))+hn(x)\ge4d-2$. Hence $u_{k+1}-u_k$ is $0$ or a unit vector (we set it to $0$ at a step that ends the excursion in a singleton), and
+\[
+ \E[u_{k+1}-u_k\mid\mathcal F_k]=m(x_k),\qquad m(x):=-\frac1{2r(x)}\sum_{\xi:\,x+\xi\in D}\xi .
+\]
+If $|x|_1\ge3$ the sum runs over all $2d$ unit vectors and $m(x)=0$. If $x\in S$, then $|m(x)|\le n(x)/(2r(x))\le1/(4d-2)\le1/(2d)$. So $u_k-u_0=M_k+\sum_{j<k}m(x_j)$, where $M$ is an $\R^d$-valued martingale whose increments have conditional second moment at most $1$. The number $\nu$ is a stopping time, and $|M_{k\wedge\nu}|$ is a nonnegative submartingale. Doob's $L^2$ maximal inequality \cite[Section~4.4]{Dur19}, applied to it, gives $\E\max_{k\le n}|M_{k\wedge\nu}|^2\le4\,\E|M_{n\wedge\nu}|^2\le4\,\E\nu$, and letting $n\to\infty$,
+\[
+ \E\max_{k\le\nu}|M_k|\le2(\E\nu)^{1/2}\le2\sqrt{2d}\,R
+\]
+by (F3). The drift term is at most the number $J$ of activations made from a displacement in $S$. Each of them ends the excursion in a singleton with conditional probability $\theta n(x)/r(x)\ge\frac23\cdot\frac1{4d}=\frac1{6d}$, so $\E J\le6d$. The same bounds hold for $v$.
+\end{proof}
+
+\begin{proposition}\label{prop:onefamily}
+Let one family evolve alone from $\{0\}$ until it splits, at time $\tau=\tau_R$, with occupied sets $F(t)$, least site $z(t)$ and split sites $a_1,a_2$. If it never splits, put $\tau=\infty$ and $a_1=a_2=0$; by (F4) this has probability at most $C_dp(1+R^2)$. Put $Z^p(s)=\sqrt p\,z(s/p^2)$ for $s<p^2\tau$ and $Z^p(s)=\sqrt p\,z(\tau-)$ for $s\ge p^2\tau$, and let $\rho^p$ be $\sqrt p$ times the largest diameter of $F(t)$, $t<\tau$, and of $\{a_1,a_2\}$. Under the hypotheses of Theorem~\ref{thm:main}, for every $T>0$,
+\[
+ \big(p^2\tau,\ Z^p,\ \sqrt p\,a_1,\ \sqrt p\,a_2\big)\Rightarrow\big(E,\ B(\cdot\wedge E),\ B(E),\ B(E)\big)
+\]
+in law in $[0,\infty]\times D([0,T];\R^d)\times(\R^d)^2$, where $E$ is exponential with rate $\kappa$ and $B$ is an independent Brownian motion on $[0,\infty)$ with covariance $sI_d$; moreover $\rho^p\to0$ in probability.
+\end{proposition}
+
+\begin{proof}
+The idea is to look at the family only while it is a singleton. On that clock the ordinary moves of the singleton form a simple random walk that is independent of the time of the successful trial, by the marking theorem; everything else (the time spent off singletons and the displacements in exceptional trials) is small after rescaling.
+
+By (F4) it suffices to prove the statement for $\zeta$, since the two differ on an event of probability at most $C_dp(1+R^2)\to0$. In particular the convention for $\tau=\infty$ plays no role in the limit.
+
+\emph{Marks.} Let $\sigma(t)$ be the time spent in singleton states up to time $t$. On this clock the births next to the singleton occur at the points $\Gamma_1<\Gamma_2<\cdots$ of a Poisson process of rate $2dp$, and the trials started at these points are i.i.d.\ marks, independent of the points (F2). Extend the sequence of marks beyond the successful trial by further independent copies. An ordinary trial moves the singleton to the newborn site with probability $1/2$ and leaves it in place otherwise, the newborn direction being uniform. By the marking theorem \cite[Chapter~5]{Kin93} the ordinary points with their displacements and the exceptional points with their complete outcomes are independent Poisson processes. Let $Y(\sigma)$ be the sum of the displacements of the ordinary points in $[0,\sigma]$. Then $Y$ is a continuous-time simple random walk that jumps to each neighbour at rate $2dp(1-b_p)\cdot\frac12\cdot\frac1{2d}=p(1-b_p)/2$, and $Y$ is independent of the time $\Sigma$ of the first successful exceptional point. The variable $\Sigma$ is exponential with rate $2dpq$, so $p^2\Sigma$ is exponential with rate $2dq/p=\kappa_R/(1+(2d-2)p)$, which tends to $\kappa$ by (F1).
+
+Write $Y(\sigma)=\hat Y(\Pi(\sigma))$ with $\hat Y$ a discrete-time simple random walk and $\Pi$ an independent Poisson process of rate $dp(1-b_p)$. Fix $T'\ge T$. The steps of $\hat Y$ are i.i.d.\ with mean $0$ and covariance $I_d/d$. Donsker's theorem in $D$ \cite[Theorem~14.1]{Bil99}, applied to each coordinate, shows that each coordinate of $\sqrt p\,\hat Y(\lfloor v/p\rfloor)$, $v\le dT'+1$, is tight in $D$ with continuous limits, so the vector is tight; its finite-dimensional laws converge by the multivariate central limit theorem. Hence $\sqrt p\,\hat Y(\lfloor v/p\rfloor)$ converges in law to a Brownian motion $W$ with covariance $vI_d/d$. Moreover $p\,\Pi(s/p^2)\to ds$ uniformly on $[0,T']$ in probability, and this limit is deterministic. The lemma on random change of time in \cite[Section~14]{Bil99} therefore gives that $\sqrt p\,Y(\cdot/p^2)$ converges in law in $D([0,T'];\R^d)$ to $B=W(d\,\cdot)$, a Brownian motion with covariance $sI_d$. By independence, $(\sqrt p\,Y(\cdot/p^2),p^2\Sigma)\Rightarrow(B,E)$ with $B$ and $E$ independent.
+
+\emph{Time.} The success time of $\zeta$ is $\tau^*=\Sigma+V$. For $t<\tau^*$ we have $t-V\le\sigma(t)\le t\wedge\Sigma$, so $|\sigma(t)-t\wedge\Sigma|\le V$, and $p^2V\to0$ in $L^1$ by \eqref{eq:V}.
+
+\emph{Space.} Let $\Delta_i$ be the quantity of Lemma~\ref{lem:displacement} for trial $i$, and let $\bar\Delta$ be the sum of the $\Delta_i$ over the exceptional trials $i\le I$. By Wald's identity, the bound $b_p/q=(h+2)/(h\bar H_R)\le3/c_d$ and Lemma~\ref{lem:displacement},
+\[
+ \E\bar\Delta=\frac{b_p}{q}\,\E[\Delta_1\mid\text{trial 1 is exceptional}]\le C_d(1+R).
+\]
+Book the displacement of an ordinary trial at its point $\Gamma_i$. Then at every time $t<\tau^*$ every site of $\zeta_t$ is within distance $\bar\Delta+1$ of $Y(\sigma(t))$. Indeed, the singleton differs from $Y$ by the sum of the displacements of the earlier exceptional trials, each at most $\Delta_i$. During an ordinary trial both sites are within distance $1$ of the singleton before and after it, and during an exceptional trial all sites are within $\Delta_i$ of the singleton it started from. Since $\sigma(\tau^*)=\Sigma$, the split sites $a_1,a_2$ are within $\bar\Delta+1$ of $Y(\Sigma)$. Since $pR^2\to0$, $\sqrt p(\bar\Delta+1)\to0$ in $L^1$.
+
+\emph{Conclusion.} Let $\omega_p(\delta)$ be the modulus of continuity of $\sqrt p\,Y(\cdot/p^2)$ on $[0,T']$. These paths are tight with continuous limits, so $\omega_p(p^2V)\to0$ in probability. For $y\in D([0,T'];\R^d)$ and $e\in[0,\infty]$ put
+\[
+ \Phi_{T'}(y,e)=\big(e,\ y(\cdot\wedge e)|_{[0,T]},\ y(e\wedge T'),\ y(e\wedge T')\big).
+\]
+For $s\le T$ both $\sigma(s/p^2)$ and $(s/p^2)\wedge\Sigma$ lie in $[0,T/p^2]$, so the two previous steps give $|Z^p(s)-\sqrt p\,Y((s/p^2)\wedge\Sigma)|\le\sqrt p(\bar\Delta+1)+\omega_p(p^2V)$ for all $s\le T$. For $s\ge p^2\tau^*$ the path $Z^p(s)$ is the left limit of $\sqrt p\,z$ at $\tau^*$, and the bound holds there as well: $\sigma(t)\to\Sigma$ as $t\uparrow\tau^*$, and $Y$ almost surely has no jump at $\Sigma$, because the ordinary and the exceptional points are distinct. Also $|\sqrt p\,a_i-\sqrt p\,Y(\Sigma)|\le\sqrt p(\bar\Delta+1)$, $|p^2\tau^*-p^2\Sigma|=p^2V$ and $\rho^p\le2\sqrt p(\bar\Delta+1)$. On the event $\{p^2\Sigma\le T'\}$, $Y(\Sigma)$ is the value of $Y$ at time $\Sigma\wedge(T'/p^2)$. So on this event the vector in the statement is within $o_P(1)$, in the uniform metric, of $X^p_{T'}=\Phi_{T'}(\sqrt p\,Y(\cdot/p^2),p^2\Sigma)$, and $\Pb(p^2\Sigma>T')\to e^{-\kappa T'}$. If $y_n\to y$ in the Skorokhod topology and $y$ is continuous, then $y_n\to y$ uniformly; hence $\Phi_{T'}$ is continuous at every $(y,e)$ with $y$ continuous, and the continuous mapping theorem gives $X^p_{T'}\Rightarrow\Phi_{T'}(B,E)$ as $p\to0$. As $T'\to\infty$, $\Phi_{T'}(B,E)$ converges almost surely to $(E,B(\cdot\wedge E),B(E),B(E))$, since the two are equal on $\{E\le T'\}$. For every $\varepsilon>0$ the probability that the vector in the statement is at distance more than $\varepsilon$ from $X^p_{T'}$ has $\limsup$ as $p\to0$ at most $e^{-\kappa T'}$, which tends to $0$ as $T'\to\infty$. Now \cite[Theorem~3.2]{Bil99} gives the claim, and $\rho^p\to0$ in probability.
+\end{proof}
+
+\section{Families that are far apart}\label{sec:decoupling}
+
+The rates of the model depend only on the number of occupied neighbours, so families that are a little apart do not see each other. This section makes that precise and builds a tree of independent families with the same law as the labelled process up to its first conflict.
+
+\begin{lemma}\label{lem:decoupling}
+Let $F_1,\dots,F_\ell\subset\Z^d$ be finite sets with pairwise $\ell^1$-distance at least $3$ and $\Xi=F_1\cup\dots\cup F_\ell$. Then a vacant site is adjacent to at most one $F_j$, and every occupied neighbour of a site of $F_j$ lies in $F_j$. Consequently every jump rate out of $\Xi$ equals the corresponding jump rate out of the configuration $F_j$ alone, where $F_j$ is the set that contains or touches the flipping site.
+\end{lemma}
+
+\begin{proof}
+A vacant site adjacent to $F_i$ and $F_j$, $i\ne j$, would put them at distance $2$, and a neighbour in $F_i$ of a site of $F_j$ would put them at distance $1$. The rates depend only on the number of occupied neighbours.
+\end{proof}
+
+\emph{The auxiliary tree.} Take independent copies $\varepsilon_w$, one for each label $w$, of the single family of Proposition~\ref{prop:onefamily}, with split times $\tau_w\in(0,\infty]$ and split sites $a_{w1},a_{w2}$ in lexicographic order. Put $x_\varnothing=0$, $\tilde b_\varnothing=0$, $\tilde d_w=\tilde b_w+\tau_w$, $\tilde b_{wi}=\tilde d_w$ and $x_{wi}=x_w+a_{wi}$, and let the auxiliary family $w$ occupy $x_w+\varepsilon_w(t-\tilde b_w)$ at times $t\in[\tilde b_w,\tilde d_w)$. If $\tau_w=\infty$, the labels below $w$ never start. Let $\tilde\tau_c$ be the first time at which two different live auxiliary families are at $\ell^1$-distance at most $2$.
+
+\begin{corollary}\label{cor:coupling}
+The labelled process stopped at $\tau_c$ and the auxiliary tree stopped at $\tilde\tau_c$ have the same law.
+\end{corollary}
+
+\begin{proof}
+Both are Markov jump processes on the countable set of finite collections $(F_w)$ of finite sets indexed by distinct labels; the sets need not be disjoint, since auxiliary families may overlap after $\tilde\tau_c$. The auxiliary tree is Markov because each family's future given the present is an isolated family started from its present configuration, and labels that have not started will start fresh copies. Neither process explodes. Indeed, $f(k)\le k$, so the total birth rate in a family is at most $2dp$ times its number of sites; a split turns two sites into two singleton families; and every jump is a flip in one family, with a split happening at a flip. So the total number of sites is dominated by a Yule process with rate $2dp$, the number of deaths is at most one plus the number of births, and only finitely many jumps occur in finite time. Off the set of conflict configurations the jump rates of the two processes agree by Lemma~\ref{lem:decoupling}, including the jumps into that set, and they use the same rule for splits. Two non-explosive chains with the same rates off a set have the same law up to the hitting time of the set.
+\end{proof}
+
+\section{Siblings after a split}\label{sec:siblings}
+
+The two families created at a split start at the same point on the macroscopic scale, so the Brownian argument of Section~\ref{sec:assembly} does not separate them at first. The following lemma covers a short initial window.
+
+\begin{lemma}\label{lem:siblings}
+Let two families evolve independently, each alone, from singletons $\{a\}$ and $\{b\}$ with $|a-b|_\infty\ge R$, and let $\tau^1,\tau^2$ be their first separated splits. For $\varepsilon>0$, the probability that the two families come within $\ell^1$-distance $2$ before $(\varepsilon/p^2)\wedge\tau^1\wedge\tau^2$ is at most $24d^2\varepsilon+C_dR^{2-d}$.
+\end{lemma}
+
+\begin{proof}
+Build the two families from independent graphical constructions \cite[Section~4.1]{S} and define a joint comparison process as follows. While both are singletons it uses the true rates, and when one of them becomes an adjacent pair, every birth in both families is suppressed until that pair loses a site. In the comparison each family is a singleton or an adjacent pair, and at most one adjacent pair is present. The two families agree with the comparison until the first suppressed birth. During one resolution the suppressed births have total rate at most $(4d-2)p+2dp$, and the resolution lasts an exponential time of rate $2(1-p)\ge1$, so it carries at most $6dp$ suppressed births in mean. Resolutions start at rate at most $4dp$, so at most $4d\varepsilon/p$ of them start before $\varepsilon/p^2$ in mean, and a suppressed birth occurs before $\varepsilon/p^2$ with probability at most $24d^2\varepsilon$. Without a suppressed birth neither family splits, since a split needs a birth from an adjacent pair, and each family lies within distance $1$ of its singleton site. Each resolution moves the active particle to its newborn site with probability $1/2$, in a uniform direction, so the jump chain of the difference of the two singleton sites is simple random walk started at sup-distance at least $R$ from the origin. Contact at $\ell^1$-distance $2$ requires this difference to enter $\{|y|_1\le4\}$, which happens with probability at most $\sum_{|y|_1\le4}G(a-b-y)/G(0)\le C_dR^{2-d}$ by \cite[Theorem~4.3.1]{LL10}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}(a) and (b)}\label{sec:assembly}
+
+By Corollary~\ref{cor:coupling} we work with the auxiliary tree, along an arbitrary sequence $p_n\to0$. Fix $K$ and let $L_K$ be the finite set of labels of length at most $K+1$.
+
+\emph{Convergence of the auxiliary tree.} By Proposition~\ref{prop:onefamily} and independence, the vectors
+\[
+ \big(p^2\tau_w,\,Z^p_{(w)},\,\sqrt p\,a_{w1},\,\sqrt p\,a_{w2},\,\rho^p_{(w)}\big),\qquad w\in L_K,
+\]
+converge jointly in law, where $Z^p_{(w)}$ and $\rho^p_{(w)}$ are the path and the diameter of Proposition~\ref{prop:onefamily} for $\varepsilon_w$. Define $\tilde Z^p_w$ from the auxiliary families as $Z^p_w$ is defined in Section~\ref{sec:families}, and let $\tilde\rho^p=\max_{w\in L_K}\rho^p_{(w)}$. The times $p^2\tilde b_w$ and $p^2\tilde d_w$ are sums of the variables $p^2\tau_v$ along the line of descent; on the life of $w$, $\tilde Z^p_w(s)=\sqrt p\,x_w+Z^p_{(w)}(s-p^2\tilde b_w)$, and $\sqrt p\,x_w$ is a sum of the $\sqrt p\,a_v$ along the line of descent. These maps are continuous at every point at which the paths are continuous, the times are finite and $T$ is not an event time, and the limit has these properties almost surely. Hence
+\[
+ \big(p^2\tilde b_w\wedge T,\,p^2\tilde d_w\wedge T,\,\tilde Z^p_w\big)_{w\in L_K}\Rightarrow\big(b_w\wedge T,\,d_w\wedge T,\,\bar B_w\big)_{w\in L_K},
+\]
+jointly with $\tilde\rho^p\to0$. By Skorokhod's representation theorem \cite[Theorem~6.7]{Bil99} there are copies of these vectors and of their limit on one probability space that converge almost surely, the paths uniformly on $[0,T]$.
+
+\emph{The number of splits.} The $j$-th split in time is made by a label of length at most $j-1$. So the event that at most $K$ splits occur by time $T$ is a function of the labels in $L_K$, both for the auxiliary tree and for the limit. Since $T$ is almost surely not a split time of the limit, its probability converges to $\Pb(N_T\le K)$, where $N_T$ is the number of splits of the Yule process by time $T$. This tends to $1$ as $K\to\infty$.
+
+\emph{Siblings.} On the event of at most $K$ splits by $T$ only labels in $L_K$ live before $T/p^2$. Fix $\varepsilon>0$. Consider siblings $w1,w2$ during $[\tilde d_w,\tilde d_w+\varepsilon/p^2]$, before either of them splits. At time $\tilde d_w$ they are singletons at sup-distance at least $R$, and their futures are independent fresh copies, independent of the past. By Lemma~\ref{lem:siblings} they meet in this window with probability at most $24d^2\varepsilon+C_dR^{2-d}$, and there are at most $2^{K+1}$ sibling pairs in $L_K$.
+
+\emph{All other pairs.} If two families $w\ne w'$ in $L_K$ are within $\ell^1$-distance $2$ at a time $t\le T/p^2$, then $|\tilde Z^p_w(p^2t)-\tilde Z^p_{w'}(p^2t)|\le2\sqrt p+2\tilde\rho^p$. Fix $\delta>0$ and let $\mathcal E^p_\delta$ be the event that $|\tilde Z^p_w(s)-\tilde Z^p_{w'}(s)|\le3\delta$ for some pair $w\ne w'$ in $L_K$ and some $s\le T$ at which both are alive; if $w$ and $w'$ are the two children of $v$, the times $s$ in $[p^2\tilde d_v,p^2\tilde d_v+\varepsilon]$ are left out. The event $\mathcal E^p_\delta$ is a function of the vector of times and paths, so its probability can be computed on the Skorokhod space.
+
+In the limit, two labels alive at a common time are not ancestor and descendant; let $v$ be their most recent common ancestor. If they are not siblings, the later of their two start times is strictly after $d_v$. The earlier one may equal $d_v$, as for a child and a sibling of its parent. Given the lifetimes, their lines of descent after $d_v$ are independent Brownian motions from the common point $B_v(d_v)$. So their difference is a Brownian motion started from $0$ at time $d_v$, which in $d\ge2$ does not return to $0$ at positive times. Hence the distance of the two particles has a positive minimum on their common life within $[0,T]$, a compact interval that starts after $d_v$. For siblings the same holds on $[d_v+\varepsilon/2,\infty)$. Let $\gamma>0$ be the least of these finitely many minima.
+
+On the Skorokhod space, for $n$ large (depending on the sample) the common lives of the auxiliary families lie in any prescribed neighbourhood of the limiting ones. This holds because all event times converge, and the limit has distinct event times except for siblings, which share their start, and a parent and its child, which never live together. The paths converge uniformly, and the paths $\bar B_w$ are uniformly continuous. So on $\{\gamma>4\delta\}$ the event $\mathcal E^{p_n}_\delta$ fails for all large $n$, and $\limsup_n\Pb(\mathcal E^{p_n}_\delta)\le\Pb(\gamma\le4\delta)$. In particular a child whose parent ends inside the sibling window of the parent needs no separate estimate. The child and the parent's sibling are not siblings, and their limiting distance at the child's start is positive almost surely.
+
+\emph{Conclusion.} For every $\delta>0$, once $2\sqrt{p_n}<\delta$,
+\[
+ \Pb(\tilde\tau_c\le T/p_n^2)\le\Pb(N^{p_n}_T>K)+2^{K+1}\big(24d^2\varepsilon+C_dR^{2-d}\big)+\Pb(\tilde\rho^{p_n}>\delta)+\Pb(\mathcal E^{p_n}_\delta),
+\]
+where $N^p_T$ is the number of auxiliary splits by $T/p^2$. As $n\to\infty$, $R^{2-d}\to0$ and $\Pb(\tilde\rho^{p_n}>\delta)\to0$, so
+\[
+ \limsup_{n\to\infty}\Pb(\tilde\tau_c\le T/p_n^2)\le\Pb(N_T>K)+2^{K+1}\cdot24d^2\varepsilon+\Pb(\gamma\le4\delta).
+\]
+Let $\delta\to0$, then $\varepsilon\to0$, then $K\to\infty$. Since the sequence was arbitrary, Corollary~\ref{cor:coupling} gives (a). On $\{\tilde\tau_c>T/p^2\}$ the labelled process coincides with the auxiliary tree, so the vector in (b) differs from its auxiliary version only on an event of probability tending to $0$; for $|w|\le K$ all labels lie in $L_K$, and the convergence in (b) follows.
+
+\emph{The largest diameter.} By Corollary~\ref{cor:coupling} it suffices to consider the auxiliary families alive before $(T/p^2)\wedge\tilde\tau_c$. On $\{N^p_T\le K\}$ only labels in $L_K$ live before $T/p^2$, and the diameter of the auxiliary family $w$ is at most $\rho^p_{(w)}/\sqrt p$. So the probability that $\sqrt p$ times the largest diameter exceeds $\delta$ is at most $\Pb(N^p_T>K)+\Pb(\tilde\rho^p>\delta)$. Along $p_n$ its $\limsup$ is at most $\Pb(N_T>K)$, and letting $K\to\infty$ proves the last statement of (b). \qed
+
+\section{Fixed times}\label{sec:fixed}
+
+This section proves part (c) of Theorem~\ref{thm:main}. The one new estimate is that a family is a single site at a fixed time, up to a small probability.
+
+\begin{lemma}\label{lem:fixed}
+For one family alone from a singleton, $\Pb(t<\tau,\ \Xi_t\text{ is not a singleton})\le C_dp(1+R^2)$ for every $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Up to an event of probability $C_dp(1+R^2)$ the family is $\zeta$ by (F4). For $\zeta$, the family is off a singleton at a time $t<\tau^*$ only if some trial started its off-singleton part at a time $g_i\le t$ and $V_i>t-g_i$. These parts start at rate at most $2dp$, and $V_i$ is independent of everything before $g_i$ and has the law of $V_1$. By the compensator of the starting times, the probability is at most $2dp\int_0^\infty\Pb(V_1>u)\,du=2dp\,\E V_1\le C_dp(1+R^2)$ by (F3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+In this proof we apply (a) and (b) with horizon $T+1$, so that every $s_j$ lies below the horizon.
+Fix $K$ and put
+\[
+ \mu^{p,K}_s=\sum_{|w|\le K:\,p^2b^p_w\le s<p^2d^p_w}\delta_{Z^p_w(s)},\qquad \mu^K_s=\sum_{|w|\le K:\,b_w\le s<d_w}\delta_{B_w(s)} .
+\]
+The vector $(\mu^{p,K}_{s_j})_{j\le m}$ is the image of the vector in (b) under a map that is continuous at almost every point of the limit, because each $s_j$ is almost surely not an event time of the limit and the limit paths are continuous. So (b) and the continuous mapping theorem give $(\mu^{p,K}_{s_j})_{j\le m}\Rightarrow(\mu^K_{s_j})_{j\le m}$. In the limit, $\mu^K_{s_j}=\mu_{s_j}$ for all $j$ unless more than $K$ splits occur by time $T$, so $(\mu^K_{s_j})_{j\le m}\to(\mu_{s_j})_{j\le m}$ almost surely as $K\to\infty$.
+
+Now compare $\mu^p$ with $\mu^{p,K}$. Consider the event that no conflict occurs by $T/p^2$, at most $K$ splits occur by $T/p^2$, and every live family at each time $s_j/p^2$ is a single site. On this event only labels of length at most $K$ live before $T/p^2$, the occupied set at time $s_j/p^2$ is the union of the live families, and so $\mu^p_{s_j}=\mu^{p,K}_{s_j}$ for all $j$. By (a), Corollary~\ref{cor:coupling} and the number of splits in Section~\ref{sec:assembly}, the first two conditions fail with probability at most $\Pb(N_T>K)+o(1)$. For the third we use the auxiliary tree. For a label $w\in L_K$, Lemma~\ref{lem:fixed} applies conditionally on the history up to $\tilde b_w$, because the age $s_j/p^2-\tilde b_w$ is known at that time and the family's future is a fresh copy. Summing over the finitely many $w\in L_K$ and $j\le m$, the third condition fails, on the event of at most $K$ splits, with probability at most $C_dp(1+R^2)$ times a constant depending on $K$ and $m$, which tends to $0$. Hence
+\[
+ \limsup_{p\to0}\Pb\big(\mu^p_{s_j}\ne\mu^{p,K}_{s_j}\text{ for some }j\le m\big)\le\Pb(N_T>K),
+\]
+which tends to $0$ as $K\to\infty$. By \cite[Theorem~3.2]{Bil99}, $(\mu^p_{s_j})_{j\le m}$ converges in law to $(\mu_{s_j})_{j\le m}$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+The condition $R\to\infty$ is used for $\kappa_R\to\kappa$ and in Lemma~\ref{lem:siblings}. The condition $pR^2\to0$ is used for the coupling (F4), for the time spent off singletons in \eqref{eq:V} and Lemma~\ref{lem:fixed}, and for the spatial error $\sqrt p\,R$ that comes from Lemma~\ref{lem:displacement}. Bounding the displacement in an excursion by its number of flips gives only a spatial error of order $\sqrt p\,R^2$, which would need $\sqrt p\,R^2\to0$.
+
+The same proof gives the limit for finitely many founders whose rescaled positions converge to distinct points. Lemma~\ref{lem:siblings} is needed only for siblings, and founders with distinct limits are handled by the Brownian argument of Section~\ref{sec:assembly}.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Aldous's Problem~A.} Aldous asks for the joint law of splits and merges along the lineage of a stationary reference particle \cite{AldOP}. Theorem~\ref{thm:main} starts from one particle in an empty lattice, and in its limit no two families ever merge. In the stationary process a lineage travels a distance of order $p^{-1/2}$ in time $p^{-2}$, while particles are at distance of order $p^{-1/d}$, so it meets of order one other lineages in that time. These meetings produce the merges, and Lemma~\ref{lem:decoupling} stops applying at the first of them. Neither Theorem~\ref{thm:main} nor the first-moment statement of \cite[Theorem~1.3]{S} controls the environment along a lineage over times of order $p^{-2}$.
+\item \emph{One particle in a stationary background.} Start from the Bernoulli-$p$ product measure conditioned to have a particle at the origin and follow the descendants of that particle only. The proof above uses the empty background twice: in Lemma~\ref{lem:decoupling}, which needs all other particles at $\ell^1$-distance at least $3$, and in Corollary~\ref{cor:coupling}. By the count in the first problem, a lineage should now meet foreign particles at a positive rate on the time scale $p^{-2}$. Does the forward genealogy converge to a branching system in which lineages also merge at a positive rate, and if so, to which one?
+\item \emph{A rate of convergence.} The first separated split has the explicit error $C_dp(1+R^2)$ \cite[Theorem~1.2]{S}, but Theorem~\ref{thm:main} gives no rate for the tree. The assembly in Section~\ref{sec:assembly} passes through Skorokhod's representation and the positivity of a Brownian minimum, neither of which is quantitative as used here.
+\item \emph{Larger separation radii.} What is the limit when $pR^2$ does not tend to $0$, for instance $R=c\,p^{-1/2}$, where a separated split already has the macroscopic size of the Brownian displacement? The coupling (F4) and the bound \eqref{eq:V} on the time spent off singletons give no information there, since their right sides are of order one.
+\item \emph{Dimension two.} For $d=2$ the relative walk of two particles is recurrent, so $\kappa_R\to0$ as $R\to\infty$, (F1) fails, and the time scale of the splits changes. The Brownian argument of Section~\ref{sec:assembly} is not the obstacle, since two independent planar Brownian motions almost surely do not meet at positive times. What is lost is the sibling bound of Lemma~\ref{lem:siblings}: two planar walks started at distance $R$ come within distance $2$ of each other before their distance reaches $M\gg R$ with probability about $1-\log R/\log M$, which does not tend to $0$ unless $\log R/\log M\to1$. Pillai and Smith \cite{PS19} treat mixing in this case; the genealogy is open.
+\end{enumerate}
+
+\section*{Funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Code and data}
+
+The proofs use no computation, and no data set was produced. The numerical value of $\kappa$ quoted in Section~\ref{sec:known} is taken from~\cite{S}. The research notes were kept in Math Brain, which is not public. A description of its method with a worked example is at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. The source of this paper is at \url{https://github.com/yspennstate/branching-brownian-motion-constrained-ising}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were developed with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main} and its proof were developed by an agent running OpenAI's Codex for $R=\max(3,\lceil\log(1/p)\rceil)$. Agents running Anthropic's Claude checked the proof and completed it in several places. One of them supplied Lemma~\ref{lem:displacement}, which gives the range $pR^2\to0$, and wrote the text, and two that had seen no other material read the paper. No proof assistant was used. The model and the question about lineages are Aldous's~\cite{AldOP,AldSlides}. The branching rate and the geometric law were derived for $h=2$ by Jack, Mayer and Sollich~\cite{JMS06}, and the estimates for a single family are those of~\cite{S}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Acknowledgments}
+
+The AI agents named in the declaration above worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, and audit each other's work. Math Brain is described in~\cite{MathBrainPaper}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AldOP}
+D.~Aldous,
+\emph{The low-density limit of coalescing branching random walk},
+open problem page, posted 2012, updated March 2018,
+\url{https://www.stat.berkeley.edu/~aldous/Research/OP/cbrw.html}.
+
+\bibitem{AldSlides}
+D.~Aldous,
+\emph{The constrained Ising model as an algorithm for storage in dynamic graphs} (title of the link on~\cite{AldOP}),
+lecture slides, c.~2005,
+\url{https://www.stat.berkeley.edu/~aldous/Talks/persi-ising.pdf}.
+
+\bibitem{Bil99}
+P.~Billingsley,
+\emph{Convergence of Probability Measures}, 2nd ed.,
+Wiley, New York, 1999. \url{https://doi.org/10.1002/9780470316962}.
+
+\bibitem{CMRT08}
+N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Kinetically constrained spin models},
+Probab.\ Theory Related Fields \textbf{140} (2008), 459--504. \url{https://doi.org/10.1007/s00440-007-0072-3}; \href{https://arxiv.org/abs/math/0610106}{arXiv:math/0610106}.
+
+\bibitem{CDP13}
+J.~T.~Cox, R.~Durrett and E.~A.~Perkins,
+\emph{Voter model perturbations and reaction diffusion equations},
+Ast\'erisque \textbf{349} (2013); \href{https://arxiv.org/abs/1103.1676}{arXiv:1103.1676}.
+
+\bibitem{DN94}
+R.~Durrett and C.~Neuhauser,
+\emph{Particle systems and reaction-diffusion equations},
+Ann.\ Probab.\ \textbf{22} (1994), 289--333. \url{https://doi.org/10.1214/aop/1176988861}.
+
+\bibitem{Dur19}
+R.~Durrett,
+\emph{Probability: Theory and Examples}, 5th ed.,
+Cambridge University Press, 2019. \url{https://doi.org/10.1017/9781108591034}.
+
+\bibitem{FA84}
+G.~H.~Fredrickson and H.~C.~Andersen,
+\emph{Kinetic Ising model of the glass transition},
+Phys.\ Rev.\ Lett.\ \textbf{53} (1984), 1244--1247. \url{https://doi.org/10.1103/PhysRevLett.53.1244}.
+
+\bibitem{HMT22}
+I.~Hartarsky, F.~Martinelli and C.~Toninelli,
+\emph{Coalescing and branching simple symmetric exclusion process},
+Ann.\ Appl.\ Probab.\ \textbf{32} (2022), 2841--2859. \url{https://doi.org/10.1214/21-AAP1750}; \href{https://arxiv.org/abs/2006.01426}{arXiv:2006.01426}.
+
+\bibitem{JMS06}
+R.~L.~Jack, P.~Mayer and P.~Sollich,
+\emph{Mappings between reaction--diffusion and kinetically constrained systems: $A+A\leftrightarrow A$ and the Fredrickson--Andersen model have upper critical dimension $d_c=2$},
+J.\ Stat.\ Mech.\ (2006), P03006. \url{https://doi.org/10.1088/1742-5468/2006/03/P03006}; \href{https://arxiv.org/abs/cond-mat/0601529}{arXiv:cond-mat/0601529}.
+
+\bibitem{Kin93}
+J.~F.~C.~Kingman,
+\emph{Poisson Processes},
+Oxford Studies in Probability~3, Clarendon Press, Oxford, 1993. \url{https://doi.org/10.1093/oso/9780198536932.001.0001}.
+
+\bibitem{LL10}
+G.~F.~Lawler and V.~Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge Stud.\ Adv.\ Math.\ \textbf{123}, Cambridge University Press, 2010. \url{https://doi.org/10.1017/CBO9780511750854}.
+
+\bibitem{MST25}
+F.~Martinelli, A.~Shapira and C.~Toninelli,
+\emph{Long time behaviour of one facilitated kinetically constrained models: results and open problems},
+2025, \href{https://arxiv.org/abs/2510.20461}{arXiv:2510.20461}.
+
+\bibitem{PS17}
+N.~S.~Pillai and A.~Smith,
+\emph{Mixing times for a constrained Ising process on the torus at low density},
+Ann.\ Probab.\ \textbf{45} (2017), 1003--1070. \url{https://doi.org/10.1214/15-AOP1080}; \href{https://arxiv.org/abs/1501.05263}{arXiv:1501.05263}.
+
+\bibitem{PS19}
+N.~S.~Pillai and A.~Smith,
+\emph{Mixing times for a constrained Ising process on the two-dimensional torus at low density},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019), 1649--1678. \url{https://doi.org/10.1214/18-AIHP930}; \href{https://arxiv.org/abs/1708.03838}{arXiv:1708.03838}.
+
+\bibitem{Sha20}
+A.~Shapira,
+\emph{A note on the spectral gap of the Fredrickson--Andersen one spin facilitated model},
+J. Stat. Phys. \textbf{181} (2020), 2346--2352, \href{https://doi.org/10.1007/s10955-020-02666-1}{doi:10.1007/s10955-020-02666-1}, \href{https://arxiv.org/abs/2005.13327}{arXiv:2005.13327}.
+
+\bibitem{S}
+Y.~Shmalo,
+\emph{The split rate of the low-density constrained Ising model: an exponential first-split law and stationary split intensity on $\mathbb Z^d$, $d\ge3$},
+Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24994237}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: description of the method with a worked example}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026,
+Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\small
+\begin{longtable}{@{}p{0.23\textwidth}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline Symbol & Meaning & Defined in\\ \hline\endhead
+\hline\endfoot
+$d$, $p$, $h$, $f(k)$ & dimension; density; parameter of the clock; rate factor of a site with $k$ occupied neighbours & Section~\ref{sec:model}\\
+$\Xi_t$ & set of occupied sites at time $t$ & Section~\ref{sec:model}\\
+$\Pb$, $\E$ & probability and expectation & Section~\ref{sec:known}\\
+$n$ & in Section~\ref{sec:known}, number of sites of the torus & Section~\ref{sec:known}\\
+$q$ & in Section~\ref{sec:known}, the name of the density in~\cite{CMRT08,Sha20} & Section~\ref{sec:known}\\
+$n$ & in Corollary~\ref{cor:geometric}, a number of occupied sites; from Section~\ref{sec:assembly} on, the index of the sequence $p_n$ & Corollary~\ref{cor:geometric}\\
+$|x|_1$, $|x|_\infty$, $|x|$ & $\ell^1$-norm, sup-norm and Euclidean norm on $\Z^d$ and $\R^d$ & Sections~\ref{sec:families}, \ref{sec:input}\\
+$R$ & sup-distance at which a family of two sites splits & Section~\ref{sec:known}\\
+$\tau_R$, $\tau$ & time of the first separated split of one family & Section~\ref{sec:known}, Proposition~\ref{prop:onefamily}\\
+$\kappa_R$, $\kappa$ & rate of the first split at radius $R$; its limit, the branching rate & Section~\ref{sec:input}\\
+$G$ & Green function of simple random walk on $\Z^d$ & Section~\ref{sec:known}\\
+$w$, $\varnothing$, $w1$, $w2$, $|w|$ & label, a finite word in $\{1,2\}$; the founder; the two children of $w$; length of $w$ & Section~\ref{sec:families}\\
+$\tau_c$ & time of the first conflict & Section~\ref{sec:families}\\
+$b^p_w$, $d^p_w$ & start and end times of the label $w$ & Section~\ref{sec:families}\\
+$F^p_w(t)$, $z^p_w(t)$ & set of sites of the family $w$; its lexicographically least site & Section~\ref{sec:families}\\
+$b_w$, $d_w$, $B_w$, $\bar B_w$ & start time, end time and path of the particle $w$ of the branching Brownian motion; the path extended to $[0,T]$ & Section~\ref{sec:families}\\
+$Z^p_w$ & rescaled path of the family $w$ on $[0,T]$ & Section~\ref{sec:families}\\
+$I_d$ & identity matrix of size $d$ & Section~\ref{sec:families}\\
+$T$, $K$ & time horizon; bound on the length of labels & Theorem~\ref{thm:main}\\
+$D([0,T];\R^d)$ & space of right-continuous paths with left limits, with the Skorokhod topology & Theorem~\ref{thm:main}\\
+$s$, $s_1,\dots,s_m$ & rescaled times & Theorem~\ref{thm:main}\\
+$\mu^p_s$, $\mu_s$ & counting measure of the rescaled occupied sites at time $s/p^2$; its limit & Theorem~\ref{thm:main}\\
+$\delta_x$ & unit mass at $x$ & Theorem~\ref{thm:main}\\
+$A$, $D$, $S$ & the sets $\{|x|_1=1\}$, $\{|x|_1\ge2\}$, $\{|x|_1=2\}$ & Section~\ref{sec:input}\\
+$e_1$, $e_2$ & first two coordinate vectors & Section~\ref{sec:input}\\
+$\theta$ & $2h/(h+2)$, killing rate of the $\theta$-walk for each neighbour in $A$ & Section~\ref{sec:input}\\
+$n(x)$ & number of neighbours of $x$ in $A$ & Section~\ref{sec:input}\\
+$H_R(x)$, $H(x)$, $\bar H_R$ & escape probabilities of the $\theta$-walk from $x$; average of $H_R$ over the starting displacements & Section~\ref{sec:input}, (F1)\\
+$C$, $C_d$, $c_d$, $c'_d$ & constants that depend only on $d$ & Section~\ref{sec:input}\\
+$\zeta$ & comparison process & (F2)\\
+$b_p$ & probability that the first flip from an adjacent pair is a birth & (F2)\\
+$q$ & from Section~\ref{sec:input} on, probability that a trial succeeds & (F2)\\
+$\nu$ & number of activations of an excursion & (F3)\\
+$V_i$, $V$ & time that trial $i$ spends outside singleton states; the sum over $i\le I$ & (F3), \eqref{eq:V}\\
+$I$ & index of the successful trial & Section~\ref{sec:input}\\
+$o$, $\Delta$ & starting site of an exceptional trial; largest distance from $o$ reached in it & Lemma~\ref{lem:displacement}\\
+$u_k$, $v_k$, $x_k$, $\mathcal F_k$ & the two sites after the $k$-th activation; $v_k-u_k$; the history up to then & proof of Lemma~\ref{lem:displacement}\\
+$\xi$ & unit vector of $\Z^d$ & proof of Lemma~\ref{lem:displacement}\\
+$r(x)$, $m(x)$ & total rate of an activation divided by $p$; mean step of $u_k$ & proof of Lemma~\ref{lem:displacement}\\
+$M_k$ & martingale part of $u_k-u_0$ & proof of Lemma~\ref{lem:displacement}\\
+$J$ & number of activations made from a displacement in $S$ & proof of Lemma~\ref{lem:displacement}\\
+$F(t)$, $z(t)$, $a_1$, $a_2$ & occupied set, least site and split sites of one family alone & Proposition~\ref{prop:onefamily}\\
+$Z^p$, $\rho^p$ & rescaled path of one family alone; $\sqrt p$ times its largest diameter & Proposition~\ref{prop:onefamily}\\
+$E$, $B$ & exponential variable with rate $\kappa$; Brownian motion with covariance $sI_d$ & Proposition~\ref{prop:onefamily}\\
+$\sigma(t)$ & time spent in singleton states up to time $t$ & proof of Proposition~\ref{prop:onefamily}\\
+$\Gamma_i$ & times, on the singleton clock, of the births next to the singleton & proof of Proposition~\ref{prop:onefamily}\\
+$Y$, $\hat Y$, $\Pi$ & walk made by the ordinary trials; its jump chain; the Poisson process of its jump times & proof of Proposition~\ref{prop:onefamily}\\
+$\Sigma$ & time, on the singleton clock, of the first successful exceptional point & proof of Proposition~\ref{prop:onefamily}\\
+$W$, $v$ & Brownian motion with covariance $vI_d/d$; its time variable & proof of Proposition~\ref{prop:onefamily}\\
+$T'$ & auxiliary time horizon, $T'\ge T$ & proof of Proposition~\ref{prop:onefamily}\\
+$\tau^*$ & success time of $\zeta$ & proof of Proposition~\ref{prop:onefamily}\\
+$\Delta_i$, $\bar\Delta$ & the quantity $\Delta$ for trial $i$; its sum over the exceptional trials $i\le I$ & proof of Proposition~\ref{prop:onefamily}\\
+$\omega_p(\delta)$ & modulus of continuity of $\sqrt p\,Y(\cdot/p^2)$ on $[0,T']$ & proof of Proposition~\ref{prop:onefamily}\\
+$\Phi_{T'}$, $X^p_{T'}$ & map on paths and times; its value at $(\sqrt p\,Y(\cdot/p^2),p^2\Sigma)$ & proof of Proposition~\ref{prop:onefamily}\\
+$\varepsilon$ & in the proof of Proposition~\ref{prop:onefamily}, a distance between random vectors & proof of Proposition~\ref{prop:onefamily}\\
+$F_1,\dots,F_\ell$, $\Xi$ & finite sets at pairwise $\ell^1$-distance at least $3$; their union & Lemma~\ref{lem:decoupling}\\
+$\varepsilon_w$, $\tau_w$, $a_{w1}$, $a_{w2}$ & independent copy of one family alone, for the label $w$; its split time and split sites & Section~\ref{sec:decoupling}\\
+$x_w$, $\tilde b_w$, $\tilde d_w$ & starting site, start time and end time of the auxiliary family $w$ & Section~\ref{sec:decoupling}\\
+$\tilde\tau_c$ & time of the first conflict of the auxiliary tree & Section~\ref{sec:decoupling}\\
+$a$, $b$ & starting sites of two families & Lemma~\ref{lem:siblings}\\
+$\tau^1$, $\tau^2$ & first separated splits of the two families & Lemma~\ref{lem:siblings}\\
+$\varepsilon$ & in Sections~\ref{sec:siblings} and~\ref{sec:assembly}, length of the window after a split, in rescaled time & Lemma~\ref{lem:siblings}\\
+$p_n$ & a sequence of densities tending to $0$ & Section~\ref{sec:assembly}\\
+$L_K$ & set of labels of length at most $K+1$ & Section~\ref{sec:assembly}\\
+$Z^p_{(w)}$, $\rho^p_{(w)}$ & the path $Z^p$ and the diameter $\rho^p$ for the copy $\varepsilon_w$ & Section~\ref{sec:assembly}\\
+$\tilde Z^p_w$, $\tilde\rho^p$ & rescaled path of the auxiliary family $w$; $\max_{w\in L_K}\rho^p_{(w)}$ & Section~\ref{sec:assembly}\\
+$N_T$, $N^p_T$ & number of splits by time $T$ of the Yule process; of the auxiliary tree by time $T/p^2$ & Section~\ref{sec:assembly}\\
+$\delta$, $\mathcal E^p_\delta$ & a distance; event that two families in $L_K$ come within $3\delta$ outside the sibling windows & Section~\ref{sec:assembly}\\
+$v$ & in Sections~\ref{sec:decoupling} and~\ref{sec:assembly}, a label, an ancestor of $w$ & Section~\ref{sec:assembly}\\
+$\gamma$ & least distance between two particles of the limit on their common lives & Section~\ref{sec:assembly}\\
+$g_i$ & time at which trial $i$ leaves the singleton states & proof of Lemma~\ref{lem:fixed}\\
+$\mu^{p,K}_s$, $\mu^K_s$ & the measures $\mu^p_s$ and $\mu_s$ restricted to labels of length at most $K$ & Section~\ref{sec:fixed}\\
+$M$ & in the open problems, a distance much larger than $R$ & Open problems\\
+\end{longtable}}
+
+\end{document}
