@@ -1,5 +1,7 @@
 # Branching Brownian motion from one particle in the low-density constrained Ising model
 
+Paper: [main.pdf](paper/main.pdf)
+
 Yitzchak Shmalo
 
 We prove that the descendants of one particle in the constrained Ising model on Z^d, d >= 3, converge to binary
